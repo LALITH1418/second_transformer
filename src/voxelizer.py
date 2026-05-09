@@ -20,15 +20,6 @@ class Voxelizer:
         print(f"Grid shape (D, H, W): {self.grid_shape}")
 
     def voxelize(self, points):
-        """
-        Convert raw point cloud to voxels.
-        Args:
-            points: numpy array (N, 4) — x, y, z, intensity
-        Returns:
-            voxels     : torch tensor (V, max_pts, 4)
-            vox_coords : torch tensor (V, 3) — z, y, x indices
-            num_pts    : torch tensor (V,)
-        """
         # Step 1: Filter points outside range
         mask = (
             (points[:, 0] >= self.pc_range[0]) & (points[:, 0] < self.pc_range[3]) &
@@ -79,7 +70,6 @@ class Voxelizer:
         )
 
 
-# ── Quick test ───────────────────────────────────────────────────────────────
 if __name__ == '__main__':
     voxelizer = Voxelizer(grid_shape=(20, 80, 80))
 

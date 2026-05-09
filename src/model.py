@@ -30,7 +30,7 @@ class VoxelFeatureExtractor(nn.Module):
         return self.mlp(voxel_mean)                        # (V, 64)
 
 
-# ── 2. SECOND Backbone (Pure PyTorch) ────────────────────────────────────────
+# ── 2. SECOND Backbone ────────────────────────────────────────
 class SECONDBackbone(nn.Module):
     def __init__(self, grid_shape=(20, 80, 80), output_dim=64):
         super().__init__()
@@ -157,7 +157,6 @@ class SECONDTransformerDetector(nn.Module):
         return self.cls_head(pooled), self.reg_head(pooled)
 
 
-# ── Quick test ───────────────────────────────────────────────────────────────
 if __name__ == '__main__':
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     print(f"Using device: {device}")

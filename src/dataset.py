@@ -25,7 +25,6 @@ class KITTIDataset(Dataset):
     def _load_points(self, idx):
         path = f"{self.root}/velodyne/{idx}.bin"
 
-        # Check file size before loading to avoid huge allocations
         file_size  = os.path.getsize(path)
         num_points = file_size // (4 * 4)
         max_load   = min(num_points, self.max_points)
@@ -33,7 +32,6 @@ class KITTIDataset(Dataset):
         pts = np.fromfile(path, dtype=np.float32, count=max_load * 4)
         pts = pts.reshape(-1, 4)
 
-        # Range filter: keep points within 80m
         dist = np.sqrt(pts[:, 0] ** 2 + pts[:, 1] ** 2)
         pts  = pts[dist < 80.0]
 
@@ -94,14 +92,12 @@ class KITTIDataset(Dataset):
             'idx'   : idx
         }
 
-        # Free memory explicitly
         del points, boxes, classes
         gc.collect()
 
         return result
 
 
-# ── Quick test ───────────────────────────────────────────────────────────────
 if __name__ == '__main__':
     dataset = KITTIDataset(
         root  = 'E:/second_transformer/data/kitti/training',

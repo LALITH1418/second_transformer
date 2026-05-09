@@ -14,7 +14,6 @@ from voxelizer import Voxelizer
 from model     import SECONDTransformerDetector
 from loss      import CombinedLoss
 
-# Limit CPU thread usage to reduce RAM overhead
 os.environ['OMP_NUM_THREADS'] = '2'
 os.environ['MKL_NUM_THREADS'] = '2'
 
@@ -36,7 +35,6 @@ CONFIG = {
 }
 
 
-# ── Collate ───────────────────────────────────────────────────────────────────
 def collate_fn(batch):
     return batch[0]
 
@@ -71,7 +69,6 @@ def validate(model, val_loader, voxelizer, criterion, device):
             correct   += (pred_class == labels[:1]).sum().item()
             count     += 1
 
-            # Free memory each iteration
             del voxels, coords, num_pts, cls_pred, reg_pred
             torch.cuda.empty_cache()
             gc.collect()
@@ -237,7 +234,6 @@ def train():
     print(f"\nTraining complete! Best val loss: {best_val_loss:.4f}")
 
 
-# ── Entry point ───────────────────────────────────────────────────────────────
 if __name__ == '__main__':
     voxelizer = Voxelizer(grid_shape=CONFIG['grid_shape'])
     train()
